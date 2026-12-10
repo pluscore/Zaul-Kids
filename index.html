@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f8cff">
+<meta name="description" content="MultyZaul Kids - a simpler, safer social app for young children.">
+<link rel="manifest" href="./manifest.json">
+<title>MultyZaul Kids</title>
+<style>
+:root{--bg:#eef6ff;--panel:#fff;--ink:#17223b;--muted:#63708b;--blue:#4f8cff;--purple:#8d62ff;--line:#dce7f7;--danger:#e95b70;--good:#25a56a;--accent:#4f8cff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:linear-gradient(160deg,#eaf4ff,#f7f0ff);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea{font:inherit}
+button{border:0;border-radius:14px;padding:11px 15px;background:linear-gradient(110deg,var(--blue),var(--purple));color:#fff;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.secondary{background:#edf3ff;color:#29416f;border:1px solid var(--line)}
+button.danger{background:#ffe8ed;color:#9d3044;border:1px solid #ffd0d8}
+button.icon-btn{padding:8px;border-radius:10px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.ic{width:16px;height:16px;flex:none;vertical-align:-3px}.ic.fill{fill:currentColor}
+header{position:sticky;top:0;z-index:10;background:#ffffffee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:25px;font-weight:950;background:linear-gradient(90deg,#3f86ff,#965cff);color:transparent;background-clip:text;-webkit-background-clip:text}
+.wrap{max-width:1050px;margin:auto;padding:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:15px;box-shadow:0 10px 30px #4f8cff14}
+h1,h2,h3{margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;color:var(--ink);outline:none}
+textarea{resize:vertical;min-height:80px}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4f8cff18}
+label{font-weight:650;display:block;margin-bottom:5px}
+.field{margin:11px 0}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+.notice{padding:12px 13px;border-radius:14px;background:#eef5ff;border:1px solid #d7e7ff;margin:10px 0}
+.notice.warning{background:#fff6df;border-color:#ffe2a1}
+.notice.success{background:#eafaf2;border-color:#bfead2}
+.notice.error{background:#fff0f3;border-color:#ffcbd4}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 0 15px}
+nav button{white-space:nowrap;background:#fff;color:#53617e;border:1px solid var(--line)}
+nav button.active{background:linear-gradient(110deg,#4f8cff,#8d62ff);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:15px}
+.side{position:sticky;top:78px;height:max-content}
+.center{text-align:center}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#edf3ff;color:#53617e;font-size:12px}
+.code{font-size:22px;letter-spacing:4px;font-weight:900;background:#f2f5ff;border:1px dashed #aebde0;padding:12px;border-radius:13px;text-align:center;user-select:all}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#f4f7ff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{font-size:20px;display:block}
+.command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.command{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fbfdff}
+.command h3{font-size:15px}
+footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
+/* Avatars & frames */
+.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:linear-gradient(135deg,#4f8cff,#a46bff);color:#fff;font-size:18px;font-weight:900;flex:none}
+.avatar.sm{width:32px;height:32px;font-size:13px}.avatar.md{width:64px;height:64px;font-size:24px}.avatar.big{width:96px;height:96px;font-size:34px}
+.avatar-3d{background:radial-gradient(circle at 50% 30%,#d6e6ff,#9db7ee 80%)}
+.pfp{position:relative;display:inline-grid;place-items:center;border-radius:50%;flex:none;isolation:isolate}
+.pfp.framed{padding:3px}.pfp.framed::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--f);z-index:-1}
+.pfp.framed.anim::before{animation:spin 3.5s linear infinite}.pfp.framed>.avatar{box-shadow:0 0 0 2px #fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar-stage{position:relative;border-radius:18px;background:radial-gradient(circle at 50% 25%,#e4ecff,#b8c8ec 75%);border:1px solid var(--line);margin:12px 0;overflow:hidden}
+#avatarPreview{width:100%;height:320px;cursor:grab;touch-action:pan-y}#avatarPreview canvas{display:block}
+.stage-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#3c4a6b;pointer-events:none}
+.avatar-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.avatar-choice{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.avatar-choice button{font-size:13px;padding:8px 11px;background:#edf3ff;border:1px solid var(--line);color:#29416f}
+.avatar-choice button.swatch{width:36px;height:36px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.avatar-choice button.selected{outline:3px solid #8bb7ff;outline-offset:1px;background:#294b83;color:#fff}
+.frame-pick{display:grid;justify-items:center;gap:4px;background:#f6f9ff;border:2px solid var(--line);color:var(--ink);padding:10px;border-radius:14px;font-size:12px;font-weight:650}
+.frame-pick.selected{border-color:var(--blue)}
+.frame-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+/* Feed */
+.post-card{border-left:5px solid var(--pc,#4f8cff)}
+.post-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin:12px 0;font-size:16px}
+.post-actions{display:flex;gap:8px;flex-wrap:wrap}
+.post-actions button{font-size:13px;padding:7px 11px}
+.post-actions .liked{color:#e8335e}
+.name-link{cursor:pointer}.name-link:hover{text-decoration:underline}
+/* Parent */
+.steps{display:flex;gap:6px;margin:6px 0 14px}
+.steps span{flex:1;height:6px;border-radius:9px;background:#e3ebf9}
+.steps span.on{background:linear-gradient(90deg,var(--blue),var(--purple))}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#edf3ff;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;margin:3px}
+.chip button{padding:3px;border-radius:50%;background:#fff;color:#9d3044}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* Overlays */
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#eaf4ff,#f7f0ff)}
+.modal{position:fixed;inset:0;z-index:60;background:#17223b88;display:grid;place-items:center;padding:16px}
+.modal-card{position:relative;width:min(480px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;padding:20px}
+.modal-x{position:absolute;top:10px;right:10px}
+#welcomeScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.welcome{width:100%;max-width:500px;text-align:center}
+.big-icon{width:72px;height:72px;margin:0 auto 6px;color:var(--blue)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.side{position:static}.command-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.stat-grid{grid-template-columns:1fr}.brand{font-size:21px}header{padding:11px}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+
+<!-- WELCOME -->
+<section id="welcomeScreen">
+  <div class="welcome"><div class="card">
+    <div class="big-icon" data-big-icon="shield"></div>
+    <div class="brand">MultyZaul Kids</div>
+    <h1 style="margin-top:10px">Welcome to MultyZaul Kids!</h1>
+    <p class="muted">A simpler, safer social space for young children.</p>
+    <div class="notice warning"><b>Ask a parent first</b><br>A parent or guardian should help you sign in. Parents can link their own account to manage safety settings.</div>
+    <div id="setupError" class="notice error hidden"></div>
+    <button id="googleBtn" style="width:100%;margin-top:8px">Continue with Google</button>
+    <div id="loginError" class="notice error hidden"></div>
+    <p class="small" style="margin-top:15px">A Google account is required to continue.</p>
+  </div></div>
+</section>
+
+<!-- BREAK TIME -->
+<div id="timeoutScreen" class="overlay hidden"><div class="card center" style="max-width:420px">
+  <div class="big-icon" data-big-icon="moon"></div>
+  <h1>Break time!</h1>
+  <p class="muted">Your parent set a break. You can come back at <b id="timeoutUntilText"></b>.</p>
+  <button id="timeoutParentBtn" class="secondary">Parent: open controls</button>
+</div></div>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="secondary icon-btn modal-x" id="modalClose" data-icon="x" aria-label="Close"></button><div id="modalBody"></div></div></div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+<header>
+  <div class="brand">MultyZaul Kids</div>
+  <div class="row"><span id="statusPill" class="pill">Player</span><button id="signOutBtn" class="secondary">Sign out</button></div>
+</header>
+<main class="wrap">
+<nav>
+  <button class="navBtn active" data-page="homePage" data-icon="home">Home</button>
+  <button class="navBtn" data-page="profilePage" data-icon="avatar">My profile</button>
+  <button class="navBtn" data-page="safetyPage" data-icon="shield">Safety</button>
+  <button class="navBtn" data-page="parentPage" data-icon="lock">Parent controls</button>
+</nav>
+
+<!-- HOME -->
+<section id="homePage">
+  <div class="grid"><div>
+    <div class="card" id="composerCard">
+      <div class="row" style="align-items:flex-start"><span id="composerAvatar"></span><div style="flex:1">
+        <h2>Share something nice</h2>
+        <div id="postingOff" class="notice warning hidden">Posting is turned off. Ask your parent to turn it on in Parent controls.</div>
+        <div id="composerBox">
+          <textarea id="postText" maxlength="280" placeholder="What made you happy today?"></textarea>
+          <div class="between" style="margin-top:8px"><span class="small"><span id="postCount">0</span>/280 · The safety bot checks every post</span><button id="publishPost" data-icon="check">Post</button></div>
+        </div>
+        <div id="postMessage" class="notice hidden"></div>
+      </div></div>
+    </div>
+    <div id="feed"></div>
+  </div>
+  <aside class="side">
+    <div class="card"><div class="row"><span id="sideAvatar"></span><div><b id="sideName">Player</b><div class="small" id="sideUser">@player</div></div></div>
+      <div class="stat-grid" style="margin-top:12px;grid-template-columns:1fr 1fr"><div class="stat"><b id="crystalsCount">0</b><span class="small">Crystals</span></div><div class="stat"><b id="parentStatus">No</b><span class="small">Parent linked</span></div></div>
+      <button class="secondary" style="width:100%;margin-top:10px" data-go="profilePage">Customize profile</button>
+    </div>
+    <div class="card"><h3>Be kind online</h3><p class="small">Only post things you'd say to a friend's face. Never share your real name, address, school or phone number.</p></div>
+  </aside></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profilePage" class="hidden">
+  <div class="card">
+    <h2>My avatar</h2>
+    <p class="muted">Build your 3D character. It becomes your profile picture.</p>
+    <div class="avatar-stage"><div id="avatarPreview"></div><div class="stage-hint">Drag to spin</div></div>
+    <div class="avatar-controls">
+      <div><label>Skin tone</label><div id="skinChoices" class="avatar-choice"></div></div>
+      <div><label>Hair style</label><div id="hairStyleChoices" class="avatar-choice"></div></div>
+      <div><label>Hair color</label><div id="hairColorChoices" class="avatar-choice"></div></div>
+      <div><label>Eyes</label><div id="eyesChoices" class="avatar-choice"></div></div>
+      <div><label>Clothes</label><div id="outfitChoices" class="avatar-choice"></div></div>
+      <div><label>Clothes color</label><div id="outfitColorChoices" class="avatar-choice"></div></div>
+      <div><label>Accessory</label><div id="accessoryChoices" class="avatar-choice"></div></div>
+      <div><label>Dance move</label><div id="emoteChoices" class="avatar-choice"></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>About me</h2>
+    <div class="field"><label>Display name</label><input id="displayNameInput" maxlength="24" placeholder="A nickname, not your real name"></div>
+    <div class="field"><label>Username</label><input id="usernameInput" maxlength="20" placeholder="letters, numbers and _"></div>
+    <div class="field"><label>Bio</label><input id="bioInput" maxlength="80" placeholder="Something fun about you (no personal info)"></div>
+    <div class="field"><label>Favorite color</label><div id="colorChoices" class="avatar-choice"></div></div>
+    <div class="field"><label>Profile frame</label><div id="frameChoices" class="frame-grid"></div><p class="small">Collect Crystals to unlock more frames.</p></div>
+    <div class="row"><button id="saveProfileBtn" data-icon="check">Save profile</button><button id="resetAvatar" class="secondary">Reset avatar</button></div>
+    <div id="profileMessage" class="notice hidden"></div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safetyPage" class="hidden">
+  <div class="card">
+    <h2>Parent link code</h2>
+    <p class="muted">Your parent or guardian needs this code to set up Parent controls.</p>
+    <div id="linkCode" class="code">--------</div>
+    <div class="row" style="margin-top:10px"><button id="copyCodeBtn" data-icon="copy">Copy code</button><span id="copyMessage" class="small"></span></div>
+  </div>
+  <div class="card">
+    <h2>Safety center</h2>
+    <div class="notice success"><b>Stay safe</b><br>Never share your password, home address, phone number, school or other private information.</div>
+    <div class="notice"><b>How the safety bot works:</b> every post and profile is checked for mean words, grown-up words and personal information. Posts that lots of people report are hidden automatically.</div>
+    <div class="notice warning">If something makes you feel uncomfortable, tell a parent or trusted adult right away.</div>
+    <div class="notice"><b>Blocked by your parent:</b> <span id="blockedList">nobody</span></div>
+  </div>
+</section>
+
+<!-- PARENT -->
+<section id="parentPage" class="hidden">
+  <!-- Sign in (parent already linked, not signed in on this device) -->
+  <div id="pSignIn" class="card hidden">
+    <h2>Parent sign-in</h2>
+    <p class="muted">Sign in with the parent account linked to this child.</p>
+    <div class="field"><label>Parent email</label><input id="psEmail" type="email" autocomplete="username"></div>
+    <div class="field"><label>Password</label><input id="psPass" type="password" autocomplete="current-password"></div>
+    <div class="row"><button id="psGo">Sign in</button><button id="psForgot" class="secondary">Forgot password</button></div>
+    <div id="psMsg" class="notice hidden"></div>
+  </div>
+  <!-- Passcode -->
+  <div id="pPasscode" class="card center hidden">
+    <div class="big-icon" data-big-icon="lock"></div>
+    <h2>Parent controls are locked</h2>
+    <p class="muted">Enter your parent passcode.</p>
+    <input id="pcInput" type="password" inputmode="numeric" maxlength="12" style="max-width:240px;text-align:center;font-size:22px;letter-spacing:6px" autocomplete="off">
+    <div class="row" style="justify-content:center;margin-top:10px"><button id="pcGo">Unlock</button><button id="pcForgot" class="secondary">Forgot passcode</button></div>
+    <div id="pcMsg" class="notice hidden"></div>
+  </div>
+  <!-- Setup wizard -->
+  <div id="pWizard" class="card hidden">
+    <h2>Set up Parent controls</h2>
+    <p class="muted">A parent or guardian must complete these steps.</p>
+    <div class="steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span><span data-step="4"></span></div>
+    <div id="wStep1">
+      <h3>Step 1: Parent account</h3>
+      <div class="field"><label>Parent email</label><input id="wEmail" type="email" autocomplete="email"></div>
+      <div class="field"><label>Password (8 or more characters)</label><input id="wPass" type="password" autocomplete="new-password"></div>
+      <div class="field" id="wDobField"><label>Parent date of birth</label><input id="wDob" type="date"></div>
+      <label style="font-weight:500;display:flex;gap:8px;align-items:flex-start"><input id="wAdult" type="checkbox" style="width:auto;margin-top:3px"> I am this child's parent or legal guardian and I'm 18 or older.</label>
+      <div class="row" style="margin-top:12px"><button id="wCreate">Create parent account</button><button id="wHaveAcct" class="secondary">I already have a parent account</button></div>
+    </div>
+    <div id="wStep2" class="hidden">
+      <h3>Step 2: Verify your email</h3>
+      <p>We sent a verification email to <b id="wEmailShown"></b>. Open it and tap the link, then come back here.</p>
+      <div class="row"><button id="wCheckEmail">I've verified my email</button><button id="wResend" class="secondary">Send it again</button><button id="wChangeEmail" class="secondary">Use a different email</button></div>
+    </div>
+    <div id="wStep3" class="hidden">
+      <h3>Step 3: Verify your phone</h3>
+      <p class="muted">We'll text a 6-digit code to your phone. Standard message rates may apply.</p>
+      <div class="field"><label>Phone number with country code</label><input id="wPhone" type="tel" placeholder="+1 416 555 0123" autocomplete="tel"></div>
+      <div class="row"><button id="wSendSms">Text me a code</button></div>
+      <div id="wCodeBox" class="hidden">
+        <div class="field"><label>6-digit code</label><input id="wSmsCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+        <button id="wConfirmSms">Confirm code</button>
+      </div>
+      <div id="recaptchaBox"></div>
+    </div>
+    <div id="wStep4" class="hidden">
+      <h3>Step 4: Create your parent passcode</h3>
+      <p class="muted">You'll enter this passcode to open Parent controls. Don't share it with your child.</p>
+      <div class="field"><label>Passcode (6 to 12 digits)</label><input id="wPc1" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"></div>
+      <div class="field"><label>Type it again</label><input id="wPc2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"></div>
+      <div class="field"><label>Child's link code (on the child's Safety page)</label><input id="wLinkCode" maxlength="8" style="text-transform:uppercase;letter-spacing:3px"></div>
+      <button id="wFinish" data-icon="check">Finish setup</button>
+    </div>
+    <div id="wMsg" class="notice hidden"></div>
+  </div>
+  <!-- Controls -->
+  <div id="pControls" class="hidden">
+    <div class="card">
+      <div class="between"><h2 style="margin:0">Parent controls</h2><div class="row"><button id="pLock" class="secondary" data-icon="lock">Lock</button><button id="pSignOut" class="secondary">Parent sign out</button></div></div>
+      <div class="row" style="margin-top:12px"><span id="pChildAvatar"></span><div><b id="pChildName">-</b><div class="small" id="pChildUser"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="command-grid">
+        <div class="command"><div class="toggle"><div><h3>Posting</h3><p class="small" id="pPostingText">Off</p></div><button id="pPostingBtn">Turn on</button></div></div>
+        <div class="command"><h3>Crystals</h3><p class="small">Give your child Crystals (unlocks frames)</p><div class="row"><input id="crystalAmount" type="number" min="1" max="1000" placeholder="Amount" style="flex:1"><button id="giveCrystalsBtn">Give</button></div></div>
+        <div class="command"><h3>Break time</h3><p class="small" id="pTimeoutText">No break set</p><div class="row"><input id="timeoutMinutes" type="number" min="1" max="1440" placeholder="Minutes" style="flex:1"><button id="setTimeoutBtn">Set</button><button id="clearTimeoutBtn" class="secondary">End break</button></div></div>
+        <div class="command"><h3>Block a user</h3><p class="small">Hide everything from this username</p><div class="row"><input id="blockUsername" placeholder="Username" style="flex:1"><button id="blockUserBtn">Block</button></div><div id="pBlockedChips" style="margin-top:6px"></div></div>
+      </div>
+      <div id="parentActionMessage" class="notice hidden"></div>
+    </div>
+    <div class="card"><h2>Your child's posts</h2><div id="pChildPosts"><p class="muted">Loading…</p></div></div>
+    <div class="card">
+      <h2>MultyZaul account (optional)</h2>
+      <p class="muted">Link your own MultyZaul account to this parent account.</p>
+      <div id="pMzStatus" class="notice">Not linked</div>
+      <div class="row"><button id="mzGoogle" class="secondary">Link with Google</button><button id="mzEmailToggle" class="secondary">Link with email</button><button id="mzUnlink" class="danger hidden">Unlink</button></div>
+      <div id="mzEmailBox" class="hidden" style="margin-top:8px"><div class="row"><input id="mzEmail" type="email" placeholder="MultyZaul email" style="flex:1"><input id="mzPass" type="password" placeholder="Password" style="flex:1"><button id="mzEmailGo">Link</button></div></div>
+      <div id="mzMsg" class="notice hidden"></div>
+    </div>
+    <div class="card">
+      <h2>Change passcode</h2>
+      <div class="row"><input id="newPc1" type="password" inputmode="numeric" maxlength="12" placeholder="New passcode" style="flex:1"><input id="newPc2" type="password" inputmode="numeric" maxlength="12" placeholder="Type it again" style="flex:1"><button id="changePcBtn">Save</button></div>
+      <div id="pcChangeMsg" class="notice hidden"></div>
+    </div>
+  </div>
+</section>
+
+<footer>MultyZaul Kids · Built with safety in mind</footer>
+</main>
+</div>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, RecaptchaVerifier, linkWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limit, arrayUnion, arrayRemove, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+let THREE=null;
+try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")}catch(e){console.warn("3D avatars unavailable:",e)}
+
+/* =========================================================
+   SETTINGS: paste your Kids Firebase project's config here
+   (Firebase console > Project settings > Your apps > Config)
+   ========================================================= */
+const KIDS_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCh1ToJaxHPKcc2BGJAgltiw2ub05K8X08",
+  authDomain: "multyzaul-kids.firebaseapp.com",
+  projectId: "multyzaul-kids",
+  storageBucket: "multyzaul-kids.firebasestorage.app",
+  messagingSenderId: "816179633729",
+  appId: "1:816179633729:web:48e176697bd9baf39b30c0"
+};
+// The main MultyZaul project, used only when a parent links their MultyZaul account
+const MAIN_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCghg83g-uOUOT6PMSrS88sDeO55_HAfnI",
+  authDomain: "online-36946.firebaseapp.com",
+  projectId: "online-36946",
+  storageBucket: "online-36946.firebasestorage.app",
+  messagingSenderId: "862122300869",
+  appId: "1:862122300869:web:38f55cf996e0feb0b5e7ac"
+};
+// Phone (SMS) check for parents. Needs Firebase's Blaze plan. Set to false to skip it.
+const REQUIRE_PHONE_CHECK = true;
+
+const $=id=>document.getElementById(id);
+if(!KIDS_FIREBASE_CONFIG.apiKey){
+  $("setupError").textContent="MultyZaul Kids isn't set up yet: the Kids Firebase config is missing.";
+  $("setupError").classList.remove("hidden");$("googleBtn").disabled=true;
+  throw new Error("Paste KIDS_FIREBASE_CONFIG into index.html");
+}
+const app=initializeApp(KIDS_FIREBASE_CONFIG), auth=getAuth(app), db=getFirestore(app);
+// Separate sign-in for the parent, so the child stays signed in on this device
+const parentApp=initializeApp(KIDS_FIREBASE_CONFIG,"parent"), parentAuth=getAuth(parentApp), parentDb=getFirestore(parentApp);
+
+let me=null, kid=null, kidUnsub=null, feedUnsub=null, childPostsUnsub=null, allPosts=[], parentUnlocked=false, timeoutBypass=false, confirmation=null, recaptcha=null;
+const safe=(s="")=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials=s=>String(s||"P").trim().charAt(0).toUpperCase()||"P";
+const safeUsername=v=>String(v||"").toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,20);
+function msg(id,text,type="notice"){const e=$(id);if(!e)return;e.className="notice "+(type==="notice"?"":type);e.textContent=text;e.classList.toggle("hidden",!text)}
+function timeAgo(ts){const d=ts?.toDate?ts.toDate():new Date(Number(ts)||Date.now());const s=Math.max(1,Math.floor((Date.now()-d)/1000));if(s<60)return s+"s";if(s<3600)return Math.floor(s/60)+"m";if(s<86400)return Math.floor(s/3600)+"h";return Math.floor(s/86400)+"d"}
+
+/* ---------- Icons ---------- */
+const ICONS={
+home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+avatar:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+moon:'<path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/>',
+gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18 3-18"/>'
+};
+const I=(n,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
+document.querySelectorAll("[data-icon]").forEach(el=>el.insertAdjacentHTML("afterbegin",I(el.dataset.icon)));
+document.querySelectorAll("[data-big-icon]").forEach(el=>el.innerHTML=I(el.dataset.bigIcon).replace('class="ic ','style="width:100%;height:100%" class="'));
+
+/* ---------- Modal ---------- */
+function showModal(html){$("modalBody").innerHTML=html;$("modal").classList.remove("hidden")}
+function hideModal(){$("modal").classList.add("hidden");$("modalBody").innerHTML=""}
+$("modalClose").onclick=hideModal;$("modal").addEventListener("click",e=>{if(e.target===$("modal"))hideModal()});
+
+/* =========================================================
+   SAFETY BOT: blocks mean words, grown-up words and personal info.
+   The same kinds of checks also run in the Firestore rules,
+   so they can't be skipped by editing the page.
+   ========================================================= */
+const LEET={"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","@":"a","$":"s","!":"i","|":"i","+":"t"};
+const normalize=t=>String(t||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[0134578@$!|+]/g,c=>LEET[c]||c);
+const GROWNUP_WORDS=["fuck","fuk","fck","fucking","shit","bitch","btch","cunt","dick","cock","pussy","asshole","ass","bastard","slut","whore","porn","sex","sexy","sexting","nude","nudes","naked","boobs","boob","penis","vagina","nigger","nigga","faggot","fag","retard","retarded","rape","kys","damn","crap","piss","wtf","stfu","milf","horny","weed","vape","vaping","drunk","beer","cocaine","drugs","suicide","kill yourself","go die"];
+const MEAN_WORDS=["stupid","idiot","dumb","ugly","loser","shut up","hate you","i hate","fatty","weirdo","freak","nobody likes you","no one likes you","go away","you suck","trash","noob"];
+const STRONG_HIDDEN=["fuck","shit","bitch","cunt","nigger","nigga","faggot","porn","whore","slut","pussy","penis","vagina","nude"];
+const PERSONAL_INFO=[
+  [/(\d[\s.\-()]*){7,}/,"a phone number"],
+  [/[^\s@]+@[^\s@]+\.[a-z]{2,}/i,"an email address"],
+  [/(https?:\/\/|www\.|\.(com|net|org|io|gg|ca|co|me|tv|xyz|app)\b)/i,"a link"],
+  [/\b\d+\s+[a-z]+\s+(street|st|avenue|ave|road|rd|drive|dr|lane|ln|boulevard|blvd|court|ct|crescent|cres|way|place|pl)\b/i,"a home address"],
+  [/\b(snap ?chat|snap|insta|instagram|tik ?tok|discord|whats ?app|telegram|kik|facebook|messenger|my (username|user|account) is|add me on|dm me)\b/i,"another app or account"],
+  [/\b(my (phone|number|address|school|password|last name)|where do you live|what school|how old are you|send (me )?(a )?(pic|pics|photo|picture|selfie)|are you alone|meet (me|up)|don'?t tell (your )?(mom|dad|parents?)|keep (it|this) (a )?secret|our secret)\b/i,"something that isn't safe to share"]
+];
+function safetyCheck(text){
+  const t=String(text||"");if(!t.trim())return null;
+  const n=normalize(t),words=" "+n.replace(/[^a-z\s']/g," ").replace(/\s+/g," ")+" ";
+  const compact=n.replace(/[^a-z]/g,""),squash=compact.replace(/(.)\1+/g,"$1");
+  for(const [re,what] of PERSONAL_INFO)if(re.test(t)||re.test(n))return `it looks like ${what}. Keeping personal info private keeps you safe.`;
+  for(const w of GROWNUP_WORDS)if(words.includes(" "+w+" "))return "it has words that aren't allowed on MultyZaul Kids.";
+  for(const w of STRONG_HIDDEN)if(compact.includes(w)||squash.includes(w))return "it has words that aren't allowed on MultyZaul Kids.";
+  for(const w of MEAN_WORDS)if(words.includes(" "+w+" "))return "it might hurt someone's feelings. Try saying it in a kinder way.";
+  if(/(.)\1{9,}/.test(t))return "it looks like spam.";
+  if(t.length>20&&t===t.toUpperCase()&&/[A-Z]/.test(t))return "it's all in capital letters, which looks like shouting.";
+  return null;
+}
+const botBlocked=reason=>`The MultyZaul Kids safety bot stopped this because ${reason}`;
+
+/* =========================================================
+   3D AVATAR (same system as MultyZaul)
+   ========================================================= */
+const AV={
+  skin:["#fde3cf","#f7d7bd","#e9b995","#d99b72","#b97850","#875438","#6a4029","#593723"],
+  hairStyle:["short","long","curly","bob","spiky","bun","shaved"],
+  hairColor:["#211a18","#493027","#8a512e","#d6a34a","#f0d58a","#c9cbd2","#b83d48","#6847a8","#277c83","#3a6fd8"],
+  eyes:["round","happy","sleepy","wink"],
+  outfit:["hoodie","tee","jacket"],
+  outfitColor:["#3985ff","#984dff","#e94f84","#20a37a","#e49b35","#303849","#eeeeee","#d93b3b","#18a3b8","#f2c230"],
+  accessory:["none","glasses","headphones","beanie"],
+  emote:["wave","dance","jump","spin","clap","cheer","nod"]
+};
+const DEFAULT_AVATAR={skin:"#d99b72",hairStyle:"short",hairColor:"#211a18",eyes:"round",outfit:"hoodie",outfitColor:"#3985ff",accessory:"none",emote:"wave"};
+const AV_LABELS={short:"Short",long:"Long",curly:"Curly",bob:"Bob",spiky:"Spiky",bun:"Bun",shaved:"Buzz",round:"Round",happy:"Happy",sleepy:"Sleepy",wink:"Wink",hoodie:"Hoodie",tee:"T-shirt",jacket:"Jacket",none:"None",glasses:"Glasses",headphones:"Headphones",beanie:"Beanie",wave:"Wave",dance:"Dance",jump:"Jump",spin:"Spin",clap:"Clap",cheer:"Cheer",nod:"Nod"};
+function normAvatar(a){const o={};for(const k of Object.keys(DEFAULT_AVATAR))o[k]=AV[k].includes(a?.[k])?a[k]:DEFAULT_AVATAR[k];return o}
+function validAvatar(a){return a&&typeof a==="object"&&a.skin?normAvatar(a):null}
+
+function addLights(scene){
+  scene.add(new THREE.HemisphereLight(0xffffff,0x3a4560,1.5));
+  const d=new THREE.DirectionalLight(0xffffff,2.2);d.position.set(3,5,6);scene.add(d);
+  const r=new THREE.DirectionalLight(0x9db8ff,1.0);r.position.set(-4,3,-5);scene.add(r);
+}
+function disposeObj(o){o.traverse(c=>{if(c.geometry)c.geometry.dispose();if(c.material)(Array.isArray(c.material)?c.material:[c.material]).forEach(m=>m.dispose())})}
+function buildAvatar(raw){
+  const a=normAvatar(raw), g=new THREE.Group();
+  const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:0,...o});
+  const shade=(c,k)=>"#"+new THREE.Color(c).multiplyScalar(k).getHexString();
+  const skin=M(a.skin),skinD=M(shade(a.skin,.8)),hair=M(a.hairColor,{roughness:.85,side:THREE.DoubleSide}),shirt=M(a.outfitColor),shirtD=M(shade(a.outfitColor,.7)),
+    pants=M("#2b3247",{roughness:.8}),shoe=M("#16181f",{roughness:.5}),dark=M("#1e1a22",{roughness:.25}),white=M("#ffffff",{roughness:.3}),mouthM=M("#7a2f3a",{roughness:.5}),
+    blush=new THREE.MeshStandardMaterial({color:"#ff8a8a",transparent:true,opacity:.45,roughness:.9});
+  const mesh=(geo,mat,x=0,y=0,z=0,parent=g)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m};
+  // legs & shoes
+  const legG=new THREE.CapsuleGeometry(.17,.5,6,14);mesh(legG,pants,-.2,.52,0);mesh(legG,pants,.2,.52,0);
+  const shoeG=new THREE.SphereGeometry(.19,18,12);mesh(shoeG,shoe,-.2,.12,.06).scale.set(1,.6,1.45);mesh(shoeG,shoe,.2,.12,.06).scale.set(1,.6,1.45);
+  // torso & neck
+  mesh(new THREE.CapsuleGeometry(.42,.5,8,24),shirt,0,1.32,0).scale.set(1,1,.72);
+  mesh(new THREE.CylinderGeometry(.13,.15,.25,16),skin,0,2.02,0);
+  if(a.outfit==="hoodie"){
+    const hood=mesh(new THREE.TorusGeometry(.3,.11,12,28),shirtD,0,1.98,-.12);hood.rotation.x=Math.PI/2.4;
+    mesh(new THREE.BoxGeometry(.5,.22,.08),shirtD,0,1.0,.29);
+    const sg=new THREE.CylinderGeometry(.015,.015,.3,6);mesh(sg,white,-.09,1.72,.31);mesh(sg,white,.09,1.72,.31);
+  }else if(a.outfit==="jacket"){
+    mesh(new THREE.BoxGeometry(.03,.55,.03),M("#dcdcdc",{metalness:.6,roughness:.3}),0,1.32,.305);
+    const lg=new THREE.BoxGeometry(.12,.32,.03);const l1=mesh(lg,shirtD,-.1,1.72,.3);l1.rotation.z=-.35;const l2=mesh(lg,shirtD,.1,1.72,.3);l2.rotation.z=.35;
+    const col=mesh(new THREE.TorusGeometry(.2,.06,10,24),shirtD,0,1.96,0);col.rotation.x=Math.PI/2;
+  }else{
+    const col=mesh(new THREE.TorusGeometry(.17,.03,8,24),shirtD,0,1.95,0);col.rotation.x=Math.PI/2;
+  }
+  // arms (pivot at shoulder)
+  const armG=new THREE.CapsuleGeometry(.12,.55,6,12),handG=new THREE.SphereGeometry(.14,16,12),shoulderG=new THREE.SphereGeometry(.16,16,12);
+  const mkArm=s=>{
+    const p=new THREE.Group();p.position.set(s*.48,1.8,0);g.add(p);
+    mesh(shoulderG,shirt,0,0,0,p);
+    mesh(armG,a.outfit==="tee"?skin:shirt,0,-.4,0,p);
+    if(a.outfit==="tee")mesh(new THREE.CylinderGeometry(.16,.15,.3,16),shirt,0,-.12,0,p);
+    else mesh(new THREE.CylinderGeometry(.15,.15,.1,16),shirtD,0,-.72,0,p);
+    mesh(handG,skin,0,-.82,0,p);
+    p.rotation.z=s*.12;return p;
+  };
+  const armL=mkArm(-1),armR=mkArm(1);
+  // head group (pivot at neck)
+  const head=new THREE.Group();head.position.set(0,2.05,0);g.add(head);
+  const H=(geo,mat,x,y,z)=>mesh(geo,mat,x,y-2.05,z,head);
+  const HY=2.62,eyeY=HY+.04;
+  H(new THREE.SphereGeometry(.55,40,28),skin,0,HY,0).scale.set(1,1.04,.96);
+  const earG=new THREE.SphereGeometry(.11,16,12);H(earG,skin,-.54,HY-.02,0).scale.set(.55,1,.8);H(earG,skin,.54,HY-.02,0).scale.set(.55,1,.8);
+  H(new THREE.SphereGeometry(.05,12,10),skinD,0,HY-.08,.53);
+  const chG=new THREE.SphereGeometry(.075,14,10);H(chG,blush,-.3,HY-.13,.43).scale.set(1,.6,.35);H(chG,blush,.3,HY-.13,.43).scale.set(1,.6,.35);
+  const eyeG=new THREE.SphereGeometry(.075,18,14),hiG=new THREE.SphereGeometry(.024,10,8);
+  const openEye=x=>{H(eyeG,dark,x,eyeY,.49).scale.set(1,1.3,.55);H(hiG,white,x-.025,eyeY+.04,.53)};
+  const arcEye=(x,flip)=>{const m=H(new THREE.TorusGeometry(.075,.02,8,20,Math.PI),dark,x,eyeY,.5);if(flip)m.rotation.z=Math.PI};
+  if(a.eyes==="round"){openEye(-.19);openEye(.19)}
+  else if(a.eyes==="happy"){arcEye(-.19,false);arcEye(.19,false)}
+  else if(a.eyes==="sleepy"){arcEye(-.19,true);arcEye(.19,true)}
+  else{openEye(-.19);arcEye(.19,false)}
+  const bG=new THREE.BoxGeometry(.14,.035,.04);[-.19,.19].forEach(x=>{H(bG,hair,x,eyeY+.16,.46).rotation.z=x<0?.12:-.12});
+  const mo=H(new THREE.TorusGeometry(.1,.022,8,20,Math.PI),mouthM,0,HY-.2,.49);mo.rotation.set(.35,0,Math.PI);
+  // hair
+  const capG=(r,len)=>new THREE.SphereGeometry(r,40,20,0,Math.PI*2,0,len);
+  const backG=(r,len)=>new THREE.SphereGeometry(r,40,24,Math.PI,Math.PI,0,len);
+  const sc=o=>{o.scale.set(1,1.04,.98);return o};
+  const st=a.hairStyle;
+  if(st==="shaved"){sc(H(capG(.565,Math.PI*.42),hair,0,HY,0))}
+  else{
+    sc(H(capG(.585,Math.PI*.4),hair,0,HY,0));
+    sc(H(backG(.59,Math.PI*(st==="long"?.78:st==="bob"?.66:.6)),hair,0,HY,0));
+    if(st==="long")H(new THREE.CylinderGeometry(.6,.66,1.25,32,1,true,Math.PI*.36,Math.PI*1.28),hair,0,HY-.42,0).scale.set(1,1,.96);
+    if(st==="bob")H(new THREE.CylinderGeometry(.6,.64,.6,32,1,true,Math.PI*.3,Math.PI*1.4),hair,0,HY-.1,0).scale.set(1,1,.96);
+    if(st==="bun")H(new THREE.SphereGeometry(.24,20,16),hair,0,HY+.45,-.3);
+    if(st==="curly"){
+      const pg=new THREE.SphereGeometry(.15,14,10),n=46;
+      for(let i=0;i<n;i++){const y=1-(i/(n-1))*1.25,rr=Math.sqrt(Math.max(0,1-y*y)),th=i*2.39996,x=Math.cos(th)*rr,z=Math.sin(th)*rr;if(y<.15&&z>.35)continue;if(y<-.2&&z>0)continue;H(pg,hair,x*.6,HY+y*.62,z*.58)}
+    }
+    if(st==="spiky"){
+      const cg=new THREE.ConeGeometry(.13,.36,10),up=new THREE.Vector3(0,1,0);
+      [[0,1,0],[.45,.85,.2],[-.45,.85,.2],[.5,.8,-.35],[-.5,.8,-.35],[0,.85,-.5],[0,.88,.45],[.3,.95,-.1],[-.3,.95,-.1],[.75,.55,-.1],[-.75,.55,-.1],[0,.6,-.8]].forEach(p=>{
+        const v=new THREE.Vector3(...p).normalize();H(cg,hair,v.x*.6,HY+v.y*.6,v.z*.58).quaternion.setFromUnitVectors(up,v);
+      });
+    }
+  }
+  // accessories
+  if(a.accessory==="glasses"){
+    const fr=M("#1c1d24",{roughness:.3}),rg=new THREE.TorusGeometry(.11,.018,8,24);
+    H(rg,fr,-.19,eyeY,.55);H(rg,fr,.19,eyeY,.55);
+    H(new THREE.CylinderGeometry(.012,.012,.16,6),fr,0,eyeY+.01,.55).rotation.z=Math.PI/2;
+    const lens=new THREE.MeshStandardMaterial({color:"#bfe3ff",transparent:true,opacity:.25,roughness:.1}),lg=new THREE.CircleGeometry(.1,20);
+    H(lg,lens,-.19,eyeY,.55);H(lg,lens,.19,eyeY,.55);
+  }else if(a.accessory==="headphones"){
+    H(new THREE.TorusGeometry(.62,.045,10,32,Math.PI),M(shade(a.outfitColor,.6),{roughness:.4}),0,HY+.02,0);
+    const cupG=new THREE.CylinderGeometry(.17,.17,.12,20),cm=M(a.outfitColor);
+    [-1,1].forEach(s=>{H(cupG,cm,s*.6,HY-.02,0).rotation.z=Math.PI/2});
+  }else if(a.accessory==="beanie"){
+    const bm=M(a.outfitColor,{roughness:.9,side:THREE.DoubleSide}),len=Math.PI*.36;
+    sc(H(capG(.62,len),bm,0,HY+.02,0));
+    H(new THREE.TorusGeometry(.62*Math.sin(len),.07,10,36),M(shade(a.outfitColor,.75),{roughness:.9}),0,HY+.02+Math.cos(len)*.62*1.04,0).rotation.x=Math.PI/2;
+    H(new THREE.SphereGeometry(.13,14,12),M("#ffffff",{roughness:1}),0,HY+.72,0);
+  }
+  g.userData={armL,armR,head};
+  return g;
+}
+const thumbCache=new Map();let thumbR=null,thumbScene=null,thumbCam=null;
+function avatarThumb(a){
+  if(!THREE)return "";
+  const key=JSON.stringify([a.skin,a.hairStyle,a.hairColor,a.eyes,a.outfit,a.outfitColor,a.accessory]);
+  if(thumbCache.has(key))return thumbCache.get(key);
+  try{
+    if(!thumbR){
+      thumbR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+      thumbR.setPixelRatio(1);thumbR.setSize(192,192,false);thumbR.setClearColor(0x000000,0);
+      thumbScene=new THREE.Scene();addLights(thumbScene);
+      thumbCam=new THREE.PerspectiveCamera(30,1,.1,50);thumbCam.position.set(0,2.5,4.3);thumbCam.lookAt(0,2.42,0);
+    }
+    const m=buildAvatar(a);m.rotation.y=-.3;thumbScene.add(m);
+    thumbR.render(thumbScene,thumbCam);
+    const url=thumbR.domElement.toDataURL("image/png");
+    thumbScene.remove(m);disposeObj(m);thumbCache.set(key,url);return url;
+  }catch(e){console.warn("Avatar render failed",e);thumbCache.set(key,"");return ""}
+}
+
+let draftAvatar={...DEFAULT_AVATAR}, studio=null;
+function initStudio(){
+  if(studio||!THREE)return;
+  const host=$("avatarPreview");
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.innerHTML="<p class='muted' style='padding:20px;text-align:center'>3D preview isn't supported on this device.</p>";return}
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();addLights(scene);
+  const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,1.9,8.6);cam.lookAt(0,1.65,0);
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.9,32),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.005;scene.add(shadow);
+  const holder=new THREE.Group();scene.add(holder);
+  studio={renderer,scene,cam,holder,model:null,yaw:-.35,drag:null,lastDrag:0,t0:performance.now()};
+  const size=()=>{const w=host.clientWidth||300,h=host.clientHeight||340;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  new ResizeObserver(size).observe(host);size();
+  const c=renderer.domElement;
+  c.addEventListener("pointerdown",e=>{studio.drag={x:e.clientX,yaw:studio.yaw};c.setPointerCapture(e.pointerId)});
+  c.addEventListener("pointermove",e=>{if(!studio.drag)return;studio.yaw=studio.drag.yaw+(e.clientX-studio.drag.x)*.012;studio.lastDrag=performance.now()});
+  const end=()=>{studio.drag=null;studio.lastDrag=performance.now()};
+  c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+  const loop=()=>{requestAnimationFrame(loop);if(!studio.model||$("profilePage").classList.contains("hidden"))return;animateStudio();renderer.render(scene,cam)};
+  loop();
+}
+function updateStudioModel(){
+  if(!studio)return;
+  if(studio.model){studio.holder.remove(studio.model);disposeObj(studio.model)}
+  studio.model=buildAvatar(draftAvatar);studio.holder.add(studio.model);studio.t0=performance.now();
+}
+function animateStudio(){
+  const s=studio,m=s.model,u=m.userData,t=(performance.now()-s.t0)/1000;
+  if(!s.drag&&performance.now()-s.lastDrag>2500)s.yaw+=.004;
+  s.holder.rotation.y=s.yaw;
+  m.position.y=Math.sin(t*2)*.02;m.rotation.set(0,0,0);
+  u.armL.rotation.set(0,0,-.12);u.armR.rotation.set(0,0,.12);u.head.rotation.set(0,0,0);
+  switch(draftAvatar.emote){
+    case "wave":u.armR.rotation.z=2.6+Math.sin(t*9)*.3;u.head.rotation.z=Math.sin(t*2)*.06;break;
+    case "dance":m.rotation.y=Math.sin(t*4)*.4;m.position.y=Math.abs(Math.sin(t*8))*.15;u.armL.rotation.z=-(1.2+Math.sin(t*8)*.6);u.armR.rotation.z=1.2+Math.cos(t*8)*.6;u.head.rotation.z=Math.sin(t*8)*.1;break;
+    case "jump":{const ph=(t*1.6)%1;m.position.y=Math.max(0,Math.sin(ph*Math.PI))*.8;u.armL.rotation.z=-(.3+m.position.y*2.5);u.armR.rotation.z=.3+m.position.y*2.5;break}
+    case "spin":m.rotation.y=t*5;u.armL.rotation.z=-1.3;u.armR.rotation.z=1.3;break;
+    case "clap":{const k=.3+.3*Math.abs(Math.sin(t*7));u.armL.rotation.set(-1.3,0,k);u.armR.rotation.set(-1.3,0,-k);break}
+    case "cheer":u.armL.rotation.z=-(2.7+Math.sin(t*10)*.2);u.armR.rotation.z=2.7+Math.sin(t*10+1)*.2;m.position.y=Math.abs(Math.sin(t*5))*.12;break;
+    case "nod":u.head.rotation.x=Math.sin(t*6)*.25;break;
+  }
+}
+
+
+const KID_FRAMES=[
+  {id:"",name:"None",need:0},
+  {id:"sky",name:"Sky",bg:"#4f8cff",need:0},
+  {id:"mint",name:"Mint",bg:"#25b98a",need:0},
+  {id:"berry",name:"Berry",bg:"#e8508a",need:0},
+  {id:"sunny",name:"Sunny",bg:"linear-gradient(135deg,#ffd65a,#ff9f43)",need:25},
+  {id:"ocean",name:"Ocean",bg:"linear-gradient(135deg,#00d2ff,#1a6dff)",need:50},
+  {id:"candy",name:"Candy",bg:"conic-gradient(#ff8bd8,#7cc4ff,#b9a7ff,#ff8bd8)",need:100,anim:true},
+  {id:"rainbow",name:"Rainbow",bg:"conic-gradient(#ff3b3b,#ffb02e,#ffe83b,#3bd16f,#3b9dff,#9b5bff,#ff3b3b)",need:200,anim:true},
+  {id:"galaxy",name:"Galaxy",bg:"conic-gradient(#1b1464,#6a3de8,#e84393,#00cec9,#1b1464)",need:400,anim:true}
+];
+const COLORS={sky:"#4f8cff",grape:"#8d62ff",mint:"#25b98a",sunset:"#ff8a4c",berry:"#e8508a",lemon:"#e6b400"};
+function avatarHTML(p,size="",clickUid=""){
+  const a=validAvatar(p?.avatarDesign),thumb=a?avatarThumb(a):"";
+  const inner=thumb?`<img class="avatar ${size} avatar-3d" src="${thumb}" alt="">`:`<div class="avatar ${size}" style="background:${COLORS[p?.profileColor]||"#4f8cff"}">${safe(initials(p?.displayName||p?.username))}</div>`;
+  const f=p?._frame||KID_FRAMES.find(x=>x.id&&x.id===p?.frame);
+  return `<span class="pfp ${f?"framed":""} ${f?.anim?"anim":""} ${clickUid?"name-link":""}" ${f?`style="--f:${safe(f.bg)}"`:""} ${clickUid?`data-profile="${safe(clickUid)}"`:""}>${inner}</span>`;
+}
+
+/* ---------- Pages ---------- */
+const PAGES=["homePage","profilePage","safetyPage","parentPage"];
+function showPage(id){
+  PAGES.forEach(p=>$(p).classList.toggle("hidden",p!==id));
+  document.querySelectorAll(".navBtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  if(id==="profilePage"){initStudio();if(studio&&!studio.model)updateStudioModel()}
+  if(id==="parentPage")renderParent();
+  if(id!=="parentPage"){if(parentUnlocked){parentUnlocked=false;stopChildPosts()}timeoutBypass=false;applyTimeout()}
+}
+document.querySelectorAll(".navBtn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");if(go)showPage(go.dataset.go);
+  const pf=e.target.closest("[data-profile]");if(pf)openProfileCard(pf.dataset.profile);
+});
+
+/* ---------- Kid sign-in ---------- */
+$("googleBtn").onclick=async()=>{
+  msg("loginError","");$("googleBtn").disabled=true;$("googleBtn").textContent="Signing in…";
+  try{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,p)}
+  catch(e){msg("loginError",e.code==="auth/popup-closed-by-user"?"The sign-in window was closed.":e.code==="auth/popup-blocked"?"Your browser blocked the sign-in popup.":"Unable to sign in right now.","error")}
+  finally{$("googleBtn").disabled=false;$("googleBtn").textContent="Continue with Google"}
+};
+$("signOutBtn").onclick=async()=>{parentUnlocked=false;try{await signOut(parentAuth)}catch{}await signOut(auth)};
+
+function makeLinkCode(){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint32Array(8));return [...r].map(n=>c[n%c.length]).join("")}
+
+onAuthStateChanged(auth,async user=>{
+  me=user;
+  [kidUnsub,feedUnsub].forEach(f=>f&&f());kidUnsub=feedUnsub=null;stopChildPosts();
+  if(!user){kid=null;$("welcomeScreen").classList.remove("hidden");$("app").classList.add("hidden");$("timeoutScreen").classList.add("hidden");return}
+  $("welcomeScreen").classList.add("hidden");$("app").classList.remove("hidden");
+  try{
+    const ref=doc(db,"kidsUsers",user.uid),snap=await getDoc(ref);
+    if(!snap.exists()){
+      // A nickname by default, never the child's real Google name
+      const n=Math.floor(1000+Math.random()*9000);
+      await setDoc(ref,{uid:user.uid,displayName:"Player "+n,username:"player_"+user.uid.slice(0,6).toLowerCase(),bio:"",profileColor:"sky",frame:"",avatarDesign:null,crystals:0,blockedUsers:[],timeoutUntil:0,canPost:false,parentUid:null,createdAt:serverTimestamp()});
+      await setDoc(doc(db,"kidsUsers",user.uid,"private","link"),{code:makeLinkCode()});
+    }
+    const link=await getDoc(doc(db,"kidsUsers",user.uid,"private","link"));
+    $("linkCode").textContent=link.exists()?link.data().code:"--------";
+    let first=true;
+    kidUnsub=onSnapshot(ref,s=>{
+      if(!s.exists())return;kid={uid:user.uid,...s.data()};
+      if(first){first=false;draftAvatar=normAvatar({...DEFAULT_AVATAR,...(kid.avatarDesign||{})});fillProfileForm();renderAvatarStudio()}
+      renderKid();
+      if(!$("parentPage").classList.contains("hidden"))renderParent();
+    });
+    feedUnsub=onSnapshot(query(collection(db,"kidsPosts"),orderBy("createdAt","desc"),limit(60)),s=>{allPosts=s.docs.map(d=>({id:d.id,...d.data()}));renderFeed()},err=>{$("feed").innerHTML=`<div class="card muted">Couldn't load posts. ${safe(err.message)}</div>`});
+    showPage("homePage");
+  }catch(e){console.error(e);$("feed").innerHTML=`<div class="notice error">Your account loaded, but your profile couldn't. Please try again.</div>`}
+});
+
+let timeoutTimer=null;
+function applyTimeout(){
+  clearTimeout(timeoutTimer);
+  const until=Number(kid?.timeoutUntil||0),on=until>Date.now()&&!timeoutBypass;
+  $("timeoutScreen").classList.toggle("hidden",!on);
+  if(until>Date.now()){$("timeoutUntilText").textContent=new Date(until).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});timeoutTimer=setTimeout(applyTimeout,Math.min(until-Date.now()+500,60000))}
+}
+$("timeoutParentBtn").onclick=()=>{timeoutBypass=true;$("timeoutScreen").classList.add("hidden");showPage("parentPage")};
+
+function renderKid(){
+  if(!kid)return;
+  $("statusPill").textContent=kid.displayName||"Player";
+  $("sideName").textContent=kid.displayName||"Player";$("sideUser").textContent="@"+(kid.username||"player");
+  $("sideAvatar").innerHTML=avatarHTML(kid,"md");$("composerAvatar").innerHTML=avatarHTML(kid);
+  $("crystalsCount").textContent=Number(kid.crystals||0);
+  $("parentStatus").textContent=kid.parentUid?"Yes":"No";
+  const blocked=kid.blockedUsers||[];$("blockedList").textContent=blocked.length?blocked.map(b=>"@"+b).join(", "):"nobody";
+  const canPost=kid.canPost===true&&!!kid.parentUid;
+  $("postingOff").classList.toggle("hidden",canPost);$("composerBox").classList.toggle("hidden",!canPost);
+  if(!kid.parentUid)$("postingOff").textContent="Posting turns on after a parent sets up Parent controls and allows it.";
+  else $("postingOff").textContent="Posting is turned off. Ask your parent to turn it on in Parent controls.";
+  renderFrameChoices();applyTimeout();renderFeed();
+}
+
+/* ---------- Feed ---------- */
+$("postText").addEventListener("input",()=>$("postCount").textContent=$("postText").value.length);
+$("publishPost").onclick=async()=>{
+  const text=$("postText").value.trim();if(!text)return msg("postMessage","Write something first!","warning");
+  const reason=safetyCheck(text);if(reason)return msg("postMessage",botBlocked(reason),"error");
+  $("publishPost").disabled=true;
+  try{
+    await addDoc(collection(db,"kidsPosts"),{uid:me.uid,name:kid.displayName,username:kid.username,avatarDesign:kid.avatarDesign||null,frame:kid.frame||"",profileColor:kid.profileColor||"sky",text,likes:[],reporters:[],createdAt:serverTimestamp()});
+    $("postText").value="";$("postCount").textContent="0";msg("postMessage","Posted!","success");setTimeout(()=>msg("postMessage",""),2000);
+  }catch(e){msg("postMessage",e.code==="permission-denied"?botBlocked("it didn't pass the safety check, or posting is turned off."):"Couldn't post right now.","error")}
+  finally{$("publishPost").disabled=false}
+};
+function renderFeed(){
+  if(!kid)return;
+  const blocked=new Set(kid.blockedUsers||[]);
+  const list=allPosts.filter(p=>!blocked.has(p.username)&&((p.reporters||[]).length<3||p.uid===me.uid));
+  $("feed").innerHTML=list.length?list.map(p=>{
+    const liked=(p.likes||[]).includes(me.uid),mine=p.uid===me.uid,reported=(p.reporters||[]).includes(me.uid);
+    return `<article class="card post-card" style="--pc:${COLORS[p.profileColor]||"#4f8cff"}">
+      <div class="row">${avatarHTML(p,"",p.uid)}<div style="flex:1"><b class="name-link" data-profile="${safe(p.uid)}">${safe(p.name||"Player")}</b><div class="small">@${safe(p.username||"player")} · ${timeAgo(p.createdAt)}</div></div></div>
+      <div class="post-text">${safe(p.text)}</div>
+      ${(p.reporters||[]).length>=3&&mine?`<div class="notice warning small">This post was hidden from others after several reports.</div>`:""}
+      <div class="post-actions">
+        <button class="secondary ${liked?"liked":""}" data-like="${p.id}">${I("heart",liked?"fill":"")} ${(p.likes||[]).length}</button>
+        ${mine?`<button class="secondary" data-del="${p.id}">${I("trash")} Delete</button>`:`<button class="secondary" data-report="${p.id}" ${reported?"disabled":""}>${I("flag")} ${reported?"Reported":"Report"}</button>`}
+      </div></article>`;
+  }).join(""):"<div class='card muted center'>No posts yet. Be the first to share something nice!</div>";
+  $("feed").querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>{const p=allPosts.find(x=>x.id===b.dataset.like),on=(p.likes||[]).includes(me.uid);updateDoc(doc(db,"kidsPosts",p.id),{likes:on?arrayRemove(me.uid):arrayUnion(me.uid)}).catch(()=>{})});
+  $("feed").querySelectorAll("[data-report]").forEach(b=>b.onclick=()=>{if(confirm("Report this post? Tell a parent or trusted adult if it upset you."))updateDoc(doc(db,"kidsPosts",b.dataset.report),{reporters:arrayUnion(me.uid)}).catch(()=>{})});
+  $("feed").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Delete this post?"))deleteDoc(doc(db,"kidsPosts",b.dataset.del)).catch(()=>{})});
+}
+async function openProfileCard(uid){
+  try{
+    const s=await getDoc(doc(db,"kidsUsers",uid));if(!s.exists())return;const p=s.data();
+    showModal(`<div class="center"><div style="margin:6px 0 10px">${avatarHTML(p,"big")}</div><h2 style="margin:0;color:${COLORS[p.profileColor]||"#4f8cff"}">${safe(p.displayName||"Player")}</h2><div class="muted">@${safe(p.username||"player")}</div>${p.bio?`<p>${safe(p.bio)}</p>`:""}<span class="pill">${I("gem")} ${Number(p.crystals||0)} Crystals</span></div>`);
+  }catch{}
+}
+
+/* ---------- Profile customization ---------- */
+function renderAvatarStudio(){
+  const ids={skin:"skinChoices",hairStyle:"hairStyleChoices",hairColor:"hairColorChoices",eyes:"eyesChoices",outfit:"outfitChoices",outfitColor:"outfitColorChoices",accessory:"accessoryChoices",emote:"emoteChoices"};
+  for(const [key,id] of Object.entries(ids)){
+    const sw=["skin","hairColor","outfitColor"].includes(key);
+    $(id).innerHTML=AV[key].map(v=>`<button type="button" class="${draftAvatar[key]===v?"selected ":""}${sw?"swatch":""}" data-avatar-key="${key}" data-avatar-value="${v}" ${sw?`style="background:${v}" aria-label="${v}"`:""}>${sw?"":safe(AV_LABELS[v]||v)}</button>`).join("");
+  }
+  if(!THREE)$("avatarPreview").innerHTML="<p class='muted center' style='padding:20px'>3D avatars couldn't load. Check your connection and refresh.</p>";
+  updateStudioModel();
+}
+document.querySelectorAll(".avatar-choice").forEach(el=>el.addEventListener("click",e=>{
+  const b=e.target.closest("[data-avatar-key]");if(b){draftAvatar[b.dataset.avatarKey]=b.dataset.avatarValue;renderAvatarStudio();return}
+  const c=e.target.closest("[data-color]");if(c){draftColor=c.dataset.color;renderColorChoices()}
+}));
+let draftColor="sky",draftFrame="";
+function renderColorChoices(){$("colorChoices").innerHTML=Object.entries(COLORS).map(([k,v])=>`<button type="button" class="swatch ${draftColor===k?"selected":""}" data-color="${k}" style="background:${v}" aria-label="${k}"></button>`).join("")}
+function renderFrameChoices(){
+  const have=Number(kid?.crystals||0);
+  $("frameChoices").innerHTML=KID_FRAMES.map(f=>{const locked=have<f.need;return `<button type="button" class="frame-pick ${draftFrame===f.id?"selected":""}" data-frame="${f.id}" ${locked?"disabled":""}>${avatarHTML({...kid,_frame:f.id?f:null,frame:""},"md")}<span>${f.name}</span><span class="small">${locked?I("lock")+" "+f.need+" Crystals":f.need?"Unlocked":"Free"}</span></button>`}).join("");
+  $("frameChoices").querySelectorAll("[data-frame]").forEach(b=>b.onclick=()=>{draftFrame=b.dataset.frame;renderFrameChoices()});
+}
+function fillProfileForm(){
+  $("displayNameInput").value=kid.displayName||"";$("usernameInput").value=kid.username||"";$("bioInput").value=kid.bio||"";
+  draftColor=COLORS[kid.profileColor]?kid.profileColor:"sky";draftFrame=kid.frame||"";renderColorChoices();renderFrameChoices();
+}
+$("resetAvatar").onclick=()=>{draftAvatar={...DEFAULT_AVATAR};renderAvatarStudio()};
+$("saveProfileBtn").onclick=async()=>{
+  const displayName=$("displayNameInput").value.trim(),username=safeUsername($("usernameInput").value),bio=$("bioInput").value.trim();
+  if(!displayName)return msg("profileMessage","Please enter a display name.","error");
+  if(username.length<3)return msg("profileMessage","Your username needs at least 3 letters or numbers.","error");
+  for(const [label,val] of [["display name",displayName],["username",username],["bio",bio]]){const r=safetyCheck(val);if(r)return msg("profileMessage",`Your ${label} can't be saved: ${botBlocked(r).replace("The MultyZaul Kids safety bot stopped this because ","")}`,"error")}
+  if(KID_FRAMES.find(f=>f.id===draftFrame)?.need>Number(kid.crystals||0))draftFrame="";
+  try{
+    if(username!==kid.username){const q=await getDocs(query(collection(db,"kidsUsers"),where("username","==",username),limit(2)));if(q.docs.some(d=>d.id!==me.uid))return msg("profileMessage","That username is taken. Try another one.","error")}
+    await updateDoc(doc(db,"kidsUsers",me.uid),{displayName,username,bio,profileColor:draftColor,frame:draftFrame,avatarDesign:normAvatar(draftAvatar)});
+    msg("profileMessage","Profile saved!","success");
+  }catch(e){msg("profileMessage",e.code==="permission-denied"?botBlocked("something in your profile didn't pass the safety check."):"Couldn't save your profile.","error")}
+};
+
+$("copyCodeBtn").onclick=async()=>{const c=$("linkCode").textContent;try{await navigator.clipboard.writeText(c);$("copyMessage").textContent="Copied!"}catch{$("copyMessage").textContent="Code: "+c}setTimeout(()=>$("copyMessage").textContent="",2500)};
+
+/* =========================================================
+   PARENT CONTROLS
+   Step 1 parent account > Step 2 email verification >
+   Step 3 SMS verification > Step 4 passcode + link child.
+   ========================================================= */
+const b64=u8=>btoa(String.fromCharCode(...u8));
+async function hashPasscode(pass,saltB64){
+  const salt=saltB64?Uint8Array.from(atob(saltB64),c=>c.charCodeAt(0)):crypto.getRandomValues(new Uint8Array(16));
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},key,256);
+  return {hash:b64(new Uint8Array(bits)),salt:b64(salt)};
+}
+function authError(e){
+  const m={"auth/email-already-in-use":"That email already has an account. Tap \"I already have a parent account\".","auth/invalid-email":"Please enter a valid email.","auth/weak-password":"Please use a stronger password (8 or more characters).","auth/invalid-credential":"Email or password is incorrect.","auth/wrong-password":"Email or password is incorrect.","auth/user-not-found":"No parent account with that email.","auth/too-many-requests":"Too many tries. Please wait a few minutes.","auth/invalid-phone-number":"Enter the phone number with your country code, like +1 416 555 0123.","auth/invalid-verification-code":"That code isn't right. Check the text message and try again.","auth/code-expired":"That code expired. Send a new one.","auth/credential-already-in-use":"That phone number is already used by another account.","auth/account-exists-with-different-credential":"That phone number is already used by another account.","auth/provider-already-linked":"A phone number is already verified on this account.","auth/billing-not-enabled":"Text messages need Firebase's Blaze plan. The app owner needs to turn it on.","auth/operation-not-allowed":"This sign-in method isn't turned on in Firebase yet.","auth/popup-closed-by-user":"The sign-in window was closed.","auth/network-request-failed":"Network error. Check your connection.","permission-denied":"That wasn't allowed. Check the link code and that every step is complete."};
+  return m[e?.code]||e?.message||"Something went wrong.";
+}
+const pUser=()=>parentAuth.currentUser;
+onAuthStateChanged(parentAuth,()=>{if(!$("parentPage").classList.contains("hidden"))renderParent()});
+
+function setWizardStep(n){
+  [1,2,3,4].forEach(i=>$("wStep"+i).classList.toggle("hidden",i!==n));
+  document.querySelectorAll(".steps span").forEach(s=>s.classList.toggle("on",Number(s.dataset.step)<=n));
+}
+function renderParent(){
+  ["pSignIn","pPasscode","pWizard","pControls"].forEach(id=>$(id).classList.add("hidden"));
+  if(!kid)return;
+  const pid=kid.parentUid,pu=pUser();
+  if(pid){
+    if(pu&&pu.uid===pid){
+      if(parentUnlocked){$("pControls").classList.remove("hidden");renderControls()}
+      else{$("pPasscode").classList.remove("hidden");$("pcInput").value="";setTimeout(()=>$("pcInput").focus(),50)}
+    }else $("pSignIn").classList.remove("hidden");
+    return;
+  }
+  $("pWizard").classList.remove("hidden");
+  if(!pu){setWizardStep(1);return}
+  if(!pu.emailVerified){$("wEmailShown").textContent=pu.email;setWizardStep(2);return}
+  if(REQUIRE_PHONE_CHECK&&!pu.phoneNumber){setWizardStep(3);return}
+  setWizardStep(4);
+}
+function ageFrom(v){const d=new Date(v+"T00:00:00");if(isNaN(d))return -1;const t=new Date();let a=t.getFullYear()-d.getFullYear();const m=t.getMonth()-d.getMonth();if(m<0||(m===0&&t.getDate()<d.getDate()))a--;return a}
+let haveAcctMode=false;
+$("wHaveAcct").onclick=()=>{haveAcctMode=!haveAcctMode;$("wDobField").classList.toggle("hidden",haveAcctMode);$("wCreate").textContent=haveAcctMode?"Sign in":"Create parent account";$("wHaveAcct").textContent=haveAcctMode?"Create a new parent account":"I already have a parent account";msg("wMsg","")};
+$("wCreate").onclick=async()=>{
+  const email=$("wEmail").value.trim(),pass=$("wPass").value;
+  if(!email||!pass)return msg("wMsg","Enter an email and password.","error");
+  if(!$("wAdult").checked)return msg("wMsg","Please confirm you're the parent or guardian and 18 or older.","error");
+  $("wCreate").disabled=true;
+  try{
+    if(haveAcctMode){
+      const c=await signInWithEmailAndPassword(parentAuth,email,pass);
+      if(!c.user.emailVerified)await sendEmailVerification(c.user).catch(()=>{});
+    }else{
+      if(pass.length<8)throw {code:"auth/weak-password"};
+      if(ageFrom($("wDob").value)<18)return msg("wMsg","A parent or guardian must be at least 18 years old.","error");
+      const c=await createUserWithEmailAndPassword(parentAuth,email,pass);
+      await sendEmailVerification(c.user);
+    }
+    msg("wMsg","");renderParent();
+  }catch(e){msg("wMsg",authError(e),"error")}
+  finally{$("wCreate").disabled=false}
+};
+$("wCheckEmail").onclick=async()=>{
+  try{await pUser().reload();if(pUser().emailVerified){await pUser().getIdToken(true);msg("wMsg","Email verified!","success");renderParent()}else msg("wMsg","Not verified yet. Open the email and tap the link first. Check your spam folder too.","warning")}
+  catch(e){msg("wMsg",authError(e),"error")}
+};
+$("wResend").onclick=async()=>{try{await sendEmailVerification(pUser());msg("wMsg","Sent! Check your inbox and spam folder.","success")}catch(e){msg("wMsg",authError(e),"error")}};
+$("wChangeEmail").onclick=async()=>{await signOut(parentAuth);msg("wMsg","");renderParent()};
+$("wSendSms").onclick=async()=>{
+  const phone=$("wPhone").value.replace(/[^\d+]/g,"");
+  if(!/^\+\d{8,15}$/.test(phone))return msg("wMsg","Enter the phone number with your country code, like +1 416 555 0123.","error");
+  $("wSendSms").disabled=true;
+  try{
+    if(!recaptcha)recaptcha=new RecaptchaVerifier(parentAuth,"recaptchaBox",{size:"invisible"});
+    confirmation=await linkWithPhoneNumber(pUser(),phone,recaptcha);
+    $("wCodeBox").classList.remove("hidden");msg("wMsg","Code sent! Check your text messages.","success");$("wSmsCode").focus();
+  }catch(e){msg("wMsg",authError(e),"error");try{recaptcha?.clear()}catch{}recaptcha=null}
+  finally{$("wSendSms").disabled=false}
+};
+$("wConfirmSms").onclick=async()=>{
+  const code=$("wSmsCode").value.trim();if(!/^\d{6}$/.test(code))return msg("wMsg","Enter the 6-digit code.","error");
+  try{await confirmation.confirm(code);await pUser().reload();await pUser().getIdToken(true);msg("wMsg","Phone verified!","success");renderParent()}
+  catch(e){msg("wMsg",authError(e),"error")}
+};
+$("wFinish").onclick=async()=>{
+  const p1=$("wPc1").value,p2=$("wPc2").value,code=$("wLinkCode").value.trim().toUpperCase();
+  if(!/^\d{6,12}$/.test(p1))return msg("wMsg","The passcode must be 6 to 12 digits.","error");
+  if(p1!==p2)return msg("wMsg","The two passcodes don't match.","error");
+  if(!/^[A-Z0-9]{8}$/.test(code))return msg("wMsg","Enter the child's 8-character link code from their Safety page.","error");
+  $("wFinish").disabled=true;
+  try{
+    const pu=pUser();await pu.getIdToken(true);
+    const {hash,salt}=await hashPasscode(p1);
+    await setDoc(doc(parentDb,"parentAccounts",pu.uid),{uid:pu.uid,email:pu.email,childUid:me.uid,linkCode:code,emailVerified:true,phoneVerified:!!pu.phoneNumber,adultConfirmed:true,passcodeHash:hash,passcodeSalt:salt,mzUid:"",mzUsername:"",createdAt:serverTimestamp()});
+    await updateDoc(doc(db,"kidsUsers",me.uid),{parentUid:pu.uid});
+    parentUnlocked=true;msg("wMsg","");renderParent();
+    msg("parentActionMessage","Parent controls are set up. Posting is off until you turn it on.","success");
+  }catch(e){msg("wMsg",authError(e),"error")}
+  finally{$("wFinish").disabled=false}
+};
+
+/* Sign-in & passcode for an already linked parent */
+$("psGo").onclick=async()=>{
+  try{const c=await signInWithEmailAndPassword(parentAuth,$("psEmail").value.trim(),$("psPass").value);
+    if(c.user.uid!==kid.parentUid){await signOut(parentAuth);return msg("psMsg","That parent account isn't linked to this child.","error")}
+    $("psPass").value="";msg("psMsg","");renderParent();
+  }catch(e){msg("psMsg",authError(e),"error")}
+};
+$("psForgot").onclick=async()=>{const em=$("psEmail").value.trim();if(!em)return msg("psMsg","Enter your email first.","error");try{await sendPasswordResetEmail(parentAuth,em);msg("psMsg","Password reset email sent.","success")}catch(e){msg("psMsg",authError(e),"error")}};
+const FAIL_KEY="mzk_pc_fail";
+function failState(){try{return JSON.parse(localStorage.getItem(FAIL_KEY))||{n:0,until:0}}catch{return {n:0,until:0}}}
+$("pcGo").onclick=async()=>{
+  const f=failState();if(f.until>Date.now())return msg("pcMsg",`Too many wrong tries. Try again in ${Math.ceil((f.until-Date.now())/60000)} minute(s).`,"error");
+  try{
+    const s=await getDoc(doc(parentDb,"parentAccounts",pUser().uid));if(!s.exists())return msg("pcMsg","Parent account not found.","error");
+    const {hash}=await hashPasscode($("pcInput").value,s.data().passcodeSalt);
+    if(hash===s.data().passcodeHash){localStorage.removeItem(FAIL_KEY);parentUnlocked=true;timeoutBypass=true;$("timeoutScreen").classList.add("hidden");msg("pcMsg","");renderParent()}
+    else{const n=f.n+1;localStorage.setItem(FAIL_KEY,JSON.stringify({n:n>=5?0:n,until:n>=5?Date.now()+5*60000:0}));msg("pcMsg",n>=5?"Too many wrong tries. Wait 5 minutes.":"Wrong passcode.","error")}
+  }catch(e){msg("pcMsg",authError(e),"error")}
+};
+$("pcInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("pcGo").click()});
+$("pcForgot").onclick=async()=>{await signOut(parentAuth);msg("psMsg","Sign in with your parent email and password, then you can set a new passcode in Parent controls.");renderParent()};
+
+/* Controls */
+const childRef=()=>doc(parentDb,"kidsUsers",me.uid);
+function stopChildPosts(){if(childPostsUnsub){childPostsUnsub();childPostsUnsub=null}}
+async function renderControls(){
+  $("pChildAvatar").innerHTML=avatarHTML(kid,"md");$("pChildName").textContent=kid.displayName||"Player";$("pChildUser").textContent="@"+(kid.username||"")+" · "+Number(kid.crystals||0)+" Crystals";
+  const on=kid.canPost===true;$("pPostingText").textContent=on?"Your child can post":"Your child can't post";$("pPostingBtn").textContent=on?"Turn off":"Turn on";
+  const until=Number(kid.timeoutUntil||0);$("pTimeoutText").textContent=until>Date.now()?"On a break until "+new Date(until).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"No break set";
+  $("pBlockedChips").innerHTML=(kid.blockedUsers||[]).map(u=>`<span class="chip">@${safe(u)}<button data-unblock="${safe(u)}" aria-label="Unblock">${I("x")}</button></span>`).join("");
+  $("pBlockedChips").querySelectorAll("[data-unblock]").forEach(b=>b.onclick=()=>parentWrite({blockedUsers:arrayRemove(b.dataset.unblock)},"Unblocked."));
+  if(!childPostsUnsub)childPostsUnsub=onSnapshot(query(collection(parentDb,"kidsPosts"),where("uid","==",me.uid),limit(50)),s=>{
+    const list=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    $("pChildPosts").innerHTML=list.length?list.map(p=>`<div class="notice between"><div><div style="white-space:pre-wrap">${safe(p.text)}</div><div class="small">${timeAgo(p.createdAt)} · ${(p.likes||[]).length} likes · ${(p.reporters||[]).length} reports</div></div><button class="danger" data-pdel="${p.id}">${I("trash")} Delete</button></div>`).join(""):"<p class='muted'>No posts yet.</p>";
+    $("pChildPosts").querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{if(confirm("Delete this post?"))deleteDoc(doc(parentDb,"kidsPosts",b.dataset.pdel)).catch(e=>alert(authError(e)))});
+  },()=>{$("pChildPosts").innerHTML="<p class='muted'>Couldn't load posts.</p>"});
+  try{const s=await getDoc(doc(parentDb,"parentAccounts",pUser().uid));const d=s.data()||{};
+    $("pMzStatus").innerHTML=d.mzUid?`${I("check")} Linked to MultyZaul account <b>@${safe(d.mzUsername||d.mzUid)}</b>`:"Not linked";
+    $("mzUnlink").classList.toggle("hidden",!d.mzUid);
+  }catch{}
+}
+async function parentWrite(fields,okText){try{await updateDoc(childRef(),fields);msg("parentActionMessage",okText,"success")}catch(e){msg("parentActionMessage",authError(e),"error")}}
+$("pPostingBtn").onclick=()=>parentWrite({canPost:!(kid.canPost===true)},kid.canPost?"Posting turned off.":"Posting turned on.");
+$("giveCrystalsBtn").onclick=()=>{const n=Math.floor(Number($("crystalAmount").value));if(!(n>=1&&n<=1000))return msg("parentActionMessage","Enter an amount from 1 to 1000.","error");$("crystalAmount").value="";parentWrite({crystals:increment(n)},n+" Crystals given.")};
+$("setTimeoutBtn").onclick=()=>{const m=Math.floor(Number($("timeoutMinutes").value));if(!(m>=1&&m<=1440))return msg("parentActionMessage","Enter 1 to 1440 minutes.","error");$("timeoutMinutes").value="";parentWrite({timeoutUntil:Date.now()+m*60000},"Break set for "+m+" minutes.")};
+$("clearTimeoutBtn").onclick=()=>parentWrite({timeoutUntil:0},"Break ended.");
+$("blockUserBtn").onclick=()=>{const u=safeUsername($("blockUsername").value);if(!u)return msg("parentActionMessage","Enter a username to block.","error");$("blockUsername").value="";parentWrite({blockedUsers:arrayUnion(u)},"@"+u+" blocked.")};
+$("pLock").onclick=()=>{parentUnlocked=false;timeoutBypass=false;stopChildPosts();applyTimeout();renderParent()};
+$("pSignOut").onclick=async()=>{parentUnlocked=false;timeoutBypass=false;stopChildPosts();await signOut(parentAuth);applyTimeout();renderParent()};
+$("changePcBtn").onclick=async()=>{
+  const a=$("newPc1").value,b=$("newPc2").value;
+  if(!/^\d{6,12}$/.test(a))return msg("pcChangeMsg","The passcode must be 6 to 12 digits.","error");
+  if(a!==b)return msg("pcChangeMsg","The two passcodes don't match.","error");
+  try{const {hash,salt}=await hashPasscode(a);await updateDoc(doc(parentDb,"parentAccounts",pUser().uid),{passcodeHash:hash,passcodeSalt:salt,updatedAt:Date.now()});$("newPc1").value=$("newPc2").value="";msg("pcChangeMsg","Passcode changed.","success")}
+  catch(e){msg("pcChangeMsg",authError(e),"error")}
+};
+
+/* Optional: link the parent's MultyZaul account (main project) */
+function mainApp(){return getApps().find(a=>a.name==="main")||initializeApp(MAIN_FIREBASE_CONFIG,"main")}
+async function finishMzLink(user){
+  const mDb=getFirestore(mainApp());let uname="";
+  try{const s=await getDoc(doc(mDb,"users",user.uid));if(s.exists())uname=s.data().username||""}catch{}
+  await signOut(getAuth(mainApp())).catch(()=>{});
+  await updateDoc(doc(parentDb,"parentAccounts",pUser().uid),{mzUid:user.uid,mzUsername:uname,mzLinkedAt:Date.now()});
+  msg("mzMsg",uname?"Linked to @"+uname+".":"Linked.","success");renderControls();
+}
+$("mzGoogle").onclick=async()=>{try{const c=await signInWithPopup(getAuth(mainApp()),new GoogleAuthProvider());await finishMzLink(c.user)}catch(e){msg("mzMsg",authError(e),"error")}};
+$("mzEmailToggle").onclick=()=>$("mzEmailBox").classList.toggle("hidden");
+$("mzEmailGo").onclick=async()=>{try{const c=await signInWithEmailAndPassword(getAuth(mainApp()),$("mzEmail").value.trim(),$("mzPass").value);$("mzPass").value="";await finishMzLink(c.user)}catch(e){msg("mzMsg",authError(e),"error")}};
+$("mzUnlink").onclick=async()=>{try{await updateDoc(doc(parentDb,"parentAccounts",pUser().uid),{mzUid:"",mzUsername:"",mzLinkedAt:Date.now()});msg("mzMsg","Unlinked.","success");renderControls()}catch(e){msg("mzMsg",authError(e),"error")}};
+
+/* ---------- Service worker ---------- */
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker failed:",e)));
+</script>
+</body>
+</html>
